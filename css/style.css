@@ -172,6 +172,7 @@ nav a.active-nav { color: var(--teal); }
   margin-top: 0;
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   line-height: 1;
 }
 

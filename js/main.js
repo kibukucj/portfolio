@@ -61,7 +61,7 @@
     });
   }
 
-  /* =========================================================
+   /* =========================================================
      3. ROOM WRITE-UPS RENDERER & READER (writeups.html)
      ========================================================= */
   const writeupList = document.getElementById('writeupList');
@@ -71,11 +71,13 @@
   const wuReaderContent = document.getElementById('wuReaderContent');
   const closeWuBtn = document.getElementById('closeWuBtn');
 
-  if (writeupList && typeof WRITEUPS !== 'undefined') {
+  if (writeupList && typeof writeupsData !== 'undefined') {
+    const normalizePlatform = (str) => str.toLowerCase().replace(/\s+/g, '');
+
     function renderWriteups(filter = 'ALL') {
       const filtered = filter === 'ALL'
-        ? WRITEUPS
-        : WRITEUPS.filter(item => item.platform.toLowerCase() === filter.toLowerCase());
+        ? writeupsData
+        : writeupsData.filter(item => normalizePlatform(item.platform) === normalizePlatform(filter));
 
       writeupCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`;
 
@@ -84,22 +86,25 @@
         return;
       }
 
-      writeupList.innerHTML = filtered.map(wu => `
-        <article class="writeup-card">
-          <div class="wu-top">
-            <span class="wu-platform">${wu.platform.toUpperCase()} · ${wu.date}</span>
-            <span class="wu-diff">${wu.difficulty}</span>
-          </div>
-          <h3 class="wu-title">${wu.title}</h3>
-          <p class="wu-summary">${wu.summary}</p>
-          <div class="wu-footer">
-            <div class="wu-tags">
-              ${wu.tags.map(t => `<span class="wu-tag">${t}</span>`).join('')}
+      writeupList.innerHTML = filtered.map(wu => {
+        const displayTags = [...(wu.techniques || []).slice(0, 2), ...(wu.tools || []).slice(0, 2)];
+        return `
+          <article class="writeup-card">
+            <div class="wu-top">
+              <span class="wu-platform">${wu.platform.toUpperCase()} · ${wu.date}</span>
+              <span class="wu-diff">${wu.category}</span>
             </div>
-            <button type="button" class="wu-read-btn" data-id="${wu.id}">read write-up →</button>
-          </div>
-        </article>
-      `).join('');
+            <h3 class="wu-title">${wu.title}</h3>
+            <p class="wu-summary">${wu.summary}</p>
+            <div class="wu-footer">
+              <div class="wu-tags">
+                ${displayTags.map(t => `<span class="wu-tag">${t}</span>`).join('')}
+              </div>
+              <button type="button" class="wu-read-btn" data-id="${wu.id}">read write-up →</button>
+            </div>
+          </article>
+        `;
+      }).join('');
 
       document.querySelectorAll('.wu-read-btn').forEach(btn => {
         btn.addEventListener('click', () => openWriteup(btn.getAttribute('data-id')));
@@ -107,19 +112,42 @@
     }
 
     function openWriteup(id) {
-      const wu = WRITEUPS.find(item => item.id === id);
+      const wu = writeupsData.find(item => item.id === id);
       if (!wu) return;
+
+      const allTags = [...(wu.tools || []), ...(wu.techniques || [])];
+      const findingsHtml = (wu.keyFindings || []).map(f => `
+        <div style="margin-bottom: 18px; padding: 14px; border-left: 2px solid var(--accent, #4FD1C5); background: rgba(255,255,255,0.02);">
+          <div style="font-weight: 600; margin-bottom: 4px;">${f.task}</div>
+          <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 8px;">${f.objective}</div>
+          <pre style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 8px 10px; background: rgba(0,0,0,0.35); border-radius: 4px; overflow-x: auto; margin-bottom: 6px;"><code>${f.payload.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent, #4FD1C5);">Result: ${f.result}</div>
+        </div>
+      `).join('');
+
+      const challengesHtml = (wu.challengesAndResolutions || []).length
+        ? `<h3 style="margin: 24px 0 10px; font-size: 16px;">Challenges &amp; Resolutions</h3>
+           <ul style="padding-left: 18px; line-height: 1.6;">
+             ${wu.challengesAndResolutions.map(c => `<li style="margin-bottom: 6px;">${c}</li>`).join('')}
+           </ul>`
+        : '';
 
       wuReaderContent.innerHTML = `
         <div class="wu-top" style="margin-bottom:12px;">
-          <span class="wu-platform">${wu.platform.toUpperCase()} · ${wu.date}</span>
-          <span class="wu-diff">${wu.difficulty}</span>
+          <span class="wu-platform">${wu.platform.toUpperCase()} · ${wu.date} ${wu.assignment ? `· ${wu.assignment}` : ''}</span>
+          <span class="wu-diff">${wu.category}</span>
         </div>
         <h2 style="font-family:'Source Serif 4', serif; font-size:28px; margin-bottom:10px;">${wu.title}</h2>
+        ${wu.achievementUrl ? `<p style="margin-bottom:16px;"><a href="${wu.achievementUrl}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono', monospace; font-size:12px;">verify room completion ↗</a></p>` : ''}
         <div class="wu-tags" style="margin-bottom:24px;">
-          ${wu.tags.map(t => `<span class="wu-tag">${t}</span>`).join('')}
+          ${allTags.map(t => `<span class="wu-tag">${t}</span>`).join('')}
         </div>
-        <div class="wu-reader-body">${wu.content}</div>
+        <div class="wu-reader-body">
+          <p style="margin-bottom: 20px; line-height: 1.65;">${wu.summary}</p>
+          <h3 style="margin: 20px 0 12px; font-size: 16px;">Key Findings &amp; Payloads</h3>
+          ${findingsHtml}
+          ${challengesHtml}
+        </div>
       `;
       wuModal.classList.add('open');
       closeWuBtn.focus();
@@ -145,4 +173,5 @@
     // Initial render
     renderWriteups('ALL');
   }
+
 })();

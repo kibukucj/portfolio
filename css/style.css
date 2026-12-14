@@ -59,7 +59,7 @@ nav a.active-nav { color: var(--teal); }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 88px 0 64px;
+  padding: 36px 0 56px;
 }
 .file-tag {
   font-family: 'JetBrains Mono', monospace;
@@ -168,6 +168,13 @@ nav a.active-nav { color: var(--teal); }
   opacity: 0;
   animation: rise .7s ease-out .55s forwards;
 }
+.hero-links .loc {
+  margin-top: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
 .hero .loc span { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); display: inline-block; }
 
@@ -496,7 +503,7 @@ footer p { color: var(--text-dim); max-width: 48ch; margin-bottom: 26px; font-si
   .hero-name-row {
     flex-direction: column-reverse;
     align-items: flex-start;
-    gap: 18px;
+    gap: 1px;
   }
   .hero-photo { width: 100px; height: 100px; }
   .hero-links { flex-direction: row; gap: 16px; padding-bottom: 0; }

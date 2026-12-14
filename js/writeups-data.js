@@ -2,7 +2,7 @@ const writeupsData = [
   {
     id: "sql-injection-fundamentals",
     title: "SQL Injection Fundamentals",
-    platform: "Hack The Box",
+    platform: "HackTheBox",
     category: "Web Exploitation",
     date: "2026-11-12",
     assignment: "Week 8, Assignment 1",
@@ -146,7 +146,7 @@ const writeupsData = [
   {
     id: "attacking-web-applications-with-ffuf",
     title: "Attacking Web Applications with ffuf",
-    platform: "Hack The Box",
+    platform: "HackTheBox",
     category: "Web Reconnaissance",
     date: "2026-10-26",
     assignment: "Week 7, Assignment 2",
@@ -248,7 +248,7 @@ const writeupsData = [
   {
     id: "using-the-metasploit-framework",
     title: "Using the Metasploit Framework",
-    platform: "Hack The Box",
+    platform: "HackTheBox",
     category: "Penetration Testing & Exploitation",
     date: "2026-10-16",
     assignment: "Week 6, Assignment 1",
@@ -298,7 +298,7 @@ const writeupsData = [
   {
     id: "vulnerability-assessment",
     title: "Vulnerability Assessment",
-    platform: "Hack The Box",
+    platform: "HackTheBox",
     category: "Vulnerability Management",
     date: "2026-10-06",
     assignment: "Week 5, Assignment 2",
@@ -332,5 +332,3 @@ const writeupsData = [
     ],
   },
 ];
-
-export default writeupsData;

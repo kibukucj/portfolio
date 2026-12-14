@@ -332,3 +332,5 @@ const writeupsData = [
     ],
   },
 ];
+
+export default writeupsData;

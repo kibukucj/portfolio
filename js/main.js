@@ -100,7 +100,7 @@
               <div class="wu-tags">
                 ${displayTags.map(t => `<span class="wu-tag">${t}</span>`).join('')}
               </div>
-              <button type="button" class="wu-read-btn" data-id="${wu.id}">read write-up →</button>
+              <a class="wu-read-btn" href="writeup.html?id=${wu.id}" style="text-decoration:none;">read write-up →</a>
             </div>
           </article>
         `;
